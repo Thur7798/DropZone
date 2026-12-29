@@ -1,9 +1,11 @@
-from http import HTTPStatus
+﻿from http import HTTPStatus
 
 from flask import Blueprint, request, jsonify
 from flask_jwt_extended import get_jwt_identity, jwt_required
 from src.models.User import User
+from src.models.Address import Address
 from src.utils import db, requires_roles, is_valid_email
+from src.validators import validate_address_data
 from werkzeug.security import generate_password_hash
 from src.models.Role import Role
 
@@ -19,8 +21,9 @@ def create_user():
     email = data.get('email')
     password = data.get('password')
     role_id = data.get('role_id')
+    address_data = data.get('address')
 
-    if not all([name, email, password, role_id]):
+    if not all([name, email, password, role_id]) or address_data is None:
         return jsonify({'error': 'Missing required fields'}), HTTPStatus.BAD_REQUEST
 
     if not isinstance(name, str) or not isinstance(email, str) or not isinstance(password, str):
@@ -40,6 +43,10 @@ def create_user():
     if existing_user:
         return jsonify({'error': 'User already exists'}), HTTPStatus.CONFLICT
 
+    address_values, address_error = validate_address_data(address_data)
+    if address_error:
+        return jsonify({'error': address_error}), HTTPStatus.BAD_REQUEST
+
     role = db.session.get(Role, role_id)
 
     if role is None or role.name not in ('vendedor', 'cliente'):
@@ -51,6 +58,7 @@ def create_user():
         password=generate_password_hash(password),
         role=role
     )
+    new_user.addresses.append(Address(**address_values))
 
     try:
         db.session.add(new_user)
@@ -165,6 +173,8 @@ def update_user(user_id):
         return jsonify({'error': 'Database operation failed'}), HTTPStatus.INTERNAL_SERVER_ERROR
 
     return jsonify({'message': 'User updated successfully'}), HTTPStatus.OK
+
+
 
 
 

@@ -1,4 +1,4 @@
-import sqlalchemy as sa
+﻿import sqlalchemy as sa
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from src.models.Role import Role
 from src.utils import db
@@ -17,5 +17,11 @@ class User(db.Model):
 
     products: Mapped[list["Product"]] = relationship(back_populates="user")
 
+    addresses: Mapped[list["Address"]] = relationship(
+        back_populates="user",
+        cascade="all, delete-orphan"
+    )
+
     def __repr__(self) -> str:
         return f"User(id={self.id!r}, name={self.name!r}, email={self.email!r})"
+
