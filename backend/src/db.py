@@ -6,10 +6,13 @@ from src.models.Role import Role
 from src.models.File import File
 from src.models.Product import Product
 from src.models.Address import Address
+from src.models.Order import Order
+from src.models.OrderItem import OrderItem
 
 @click.command("init-db")
 @with_appcontext
 def init_db_command():
     db.create_all()
     click.echo("Banco inicializado.")
+
 
