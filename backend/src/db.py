@@ -4,6 +4,7 @@ from src.utils import db
 from src.models.User import User
 from src.models.Role import Role
 from src.models.File import File
+from src.models.Product import Product
 
 @click.command("init-db")
 @with_appcontext

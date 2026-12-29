@@ -4,7 +4,7 @@ from flask import Flask
 from src.controller import role
 from src.db import init_db_command
 from src.utils import db, jwt, migrate
-from src.controller import user, auth, file
+from src.controller import user, auth, file, product
 
 def create_app(test_config=None):
     app = Flask(__name__, instance_relative_config=True)
@@ -33,6 +33,7 @@ def create_app(test_config=None):
     app.register_blueprint(auth.app)
     app.register_blueprint(role.app)
     app.register_blueprint(file.app)
+    app.register_blueprint(product.app)
 
     return app
     

@@ -15,5 +15,7 @@ class File(db.Model):
     user_id: Mapped[int] = mapped_column(sa.ForeignKey("user.id"), nullable=False)
     user: Mapped["User"] = relationship(back_populates="files")
 
+    product: Mapped["Product"] = relationship(back_populates="image")
+
     def __repr__(self) -> str:
             return f"File(id={self.id!r}, filename={self.filename!r}, stored_name={self.stored_name!r})"
