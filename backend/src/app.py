@@ -1,8 +1,10 @@
+import os
+
 from flask import Flask
 from src.controller import role
 from src.db import init_db_command
 from src.utils import db, jwt, migrate
-from src.controller import user, auth
+from src.controller import user, auth, file
 
 def create_app(test_config=None):
     app = Flask(__name__, instance_relative_config=True)
@@ -10,6 +12,7 @@ def create_app(test_config=None):
         SECRET_KEY='dev',
         SQLALCHEMY_DATABASE_URI='sqlite:///dropzone.sqlite',
         JWT_SECRET_KEY='your_jwt_secret_key',
+        UPLOAD_FOLDER=os.path.join(app.root_path, 'uploads')
     )
     if test_config is None:
         app.config.from_pyfile('config.py', silent=True)
@@ -29,6 +32,7 @@ def create_app(test_config=None):
     app.register_blueprint(user.app)
     app.register_blueprint(auth.app)
     app.register_blueprint(role.app)
+    app.register_blueprint(file.app)
 
     return app
     

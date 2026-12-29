@@ -1,7 +1,9 @@
 import click
 from flask.cli import with_appcontext
 from src.utils import db
-from src.models.User import User  # importe aqui os outros models também
+from src.models.User import User
+from src.models.Role import Role
+from src.models.File import File
 
 @click.command("init-db")
 @with_appcontext

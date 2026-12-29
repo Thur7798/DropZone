@@ -1,5 +1,6 @@
 from functools import wraps
 from http import HTTPStatus
+import os
 
 from flask_jwt_extended import JWTManager, get_jwt_identity
 from flask_migrate import Migrate
@@ -41,3 +42,28 @@ import re
 def is_valid_email(email):
     pattern = r'^[\w.+-]+@[\w-]+\.[\w.-]+$'
     return re.match(pattern, email) is not None
+
+def secure_filename(filename):
+    filename = re.sub(r'[^A-Za-z0-9_.-]', '_', filename)
+    return filename
+
+def allowed_file_size(file):
+    file.seek(0, os.SEEK_END)
+    file_size = file.tell()
+    file.seek(0)
+
+    max_size = 50 * 1024 * 1024  # 50 MB
+
+    return file_size <= max_size
+
+def allowed_file(filename):
+    allowed_extensions = {
+        'pdf', 'png', 'jpg', 'jpeg', 'gif',
+        'doc', 'docx', 'xls', 'xlsx',
+        'ppt', 'pptx', 'txt', 'csv', 'zip'
+    }
+
+    return (
+        '.' in filename and
+        filename.rsplit('.', 1)[1].lower() in allowed_extensions
+    )
