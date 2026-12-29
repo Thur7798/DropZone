@@ -2,6 +2,7 @@ from functools import wraps
 from http import HTTPStatus
 
 from flask_jwt_extended import JWTManager, get_jwt_identity
+from flask_migrate import Migrate
 from sqlalchemy.orm import DeclarativeBase
 from flask_sqlalchemy import SQLAlchemy
 
@@ -10,6 +11,7 @@ class Base(DeclarativeBase):
 
 db = SQLAlchemy(model_class=Base)
 jwt = JWTManager()
+migrate = Migrate()
 
 def requires_roles(*roles):
     """Restrict a route to users with one of the supplied role names."""
