@@ -8,11 +8,15 @@ from src.models.Product import Product
 from src.models.Address import Address
 from src.models.Order import Order
 from src.models.OrderItem import OrderItem
+from src.models.Cart import Cart
+from src.models.CartItem import CartItem
 
 @click.command("init-db")
 @with_appcontext
 def init_db_command():
     db.create_all()
     click.echo("Banco inicializado.")
+
+
 
 

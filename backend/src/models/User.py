@@ -22,8 +22,13 @@ class User(db.Model):
         cascade="all, delete-orphan"
     )
 
+    cart: Mapped["Cart | None"] = relationship(
+        back_populates="user", uselist=False, cascade="all, delete-orphan"
+    )
+
     
 
     def __repr__(self) -> str:
         return f"User(id={self.id!r}, name={self.name!r}, email={self.email!r})"
+
 
