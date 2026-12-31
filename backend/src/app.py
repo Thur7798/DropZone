@@ -19,8 +19,8 @@ def _load_backend_env():
             key, value = line.split('=', 1)
             key = key.strip()
             value = value.strip().strip('"').strip("'")
-            if key:
-                os.environ.setdefault(key, value)
+            if key and not os.environ.get(key):
+                os.environ[key] = value
 
 def create_app(test_config=None):
     _load_backend_env()
@@ -62,5 +62,6 @@ def create_app(test_config=None):
 
     return app
     
+
 
 

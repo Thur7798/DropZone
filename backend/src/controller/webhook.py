@@ -164,6 +164,7 @@ def mercadopago_webhook():
         'action_required',
         'failed',
         'canceled',
+        'expired',
         'refunded',
     }
 
@@ -198,7 +199,7 @@ def mercadopago_webhook():
             if order.status == 'pending':
                 order.status = 'processing'
 
-        elif gateway_status == 'canceled':
+        elif gateway_status in {'failed', 'canceled', 'expired'}:
             _restore_order_stock(order)
 
         db.session.commit()
@@ -215,4 +216,6 @@ def mercadopago_webhook():
     return jsonify({
         'message': 'Payment notification processed'
     }), HTTPStatus.OK
+
+
 

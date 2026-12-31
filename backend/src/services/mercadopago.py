@@ -8,6 +8,7 @@ from urllib.parse import quote
 from urllib.request import Request, urlopen
 
 
+
 class MercadoPagoError(Exception):
     def __init__(self, message, status_code=502):
         super().__init__(message)
